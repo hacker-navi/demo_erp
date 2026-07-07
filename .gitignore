@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# FastAPI
+server/uploads/
+server/reports/
+server/*.db
+
+# Node.js / React
+node_modules/
+client/dist/
+client/.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test
+test_*.db
+.pytest_cache/
+htmlcov/
+.coverage

@@ -1,0 +1,370 @@
+/*
+  CampusConnect ERP — Design System v3
+  ======================================
+  Layout: Top Header + Horizontal Tab Navigation (no sidebar)
+  Style: Clean, warm, enterprise — inspired by Jira/Azure DevOps
+  Font: Inter (Google Fonts)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --header-h: 56px;
+    --tabbar-h: 44px;
+    --total-top: 100px; /* header + tabbar */
+  }
+
+  * { @apply box-border; }
+  html { @apply scroll-smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-surface-50 text-slate-800 antialiased;
+  }
+  .dark body {
+    @apply bg-ink-900 text-slate-200;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-200 dark:bg-ink-700 rounded-full; }
+}
+
+/* ── Components ──────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Top Header Bar ──────────────────────────────────────────────────── */
+  .top-header {
+    @apply fixed top-0 left-0 right-0 z-50 flex items-center px-5 gap-4;
+    height: var(--header-h);
+    background: #0C0A1D;
+  }
+  .dark .top-header {
+    background: #0C0A1D;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .header-logo {
+    @apply flex items-center gap-2.5 shrink-0;
+  }
+  .header-logo-mark {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm;
+    background: linear-gradient(135deg, #635BFF 0%, #8B85FF 100%);
+  }
+  .header-logo-text {
+    @apply text-white font-semibold text-sm hidden sm:block;
+  }
+
+  .header-search {
+    @apply relative flex-1 max-w-md mx-auto;
+  }
+  .header-search input {
+    @apply w-full pl-9 pr-4 py-2 text-sm rounded-lg
+           bg-white/10 border border-white/10
+           text-white placeholder-white/40
+           focus:outline-none focus:bg-white/15 focus:border-white/20
+           transition-all duration-150;
+  }
+  .header-search svg {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none;
+  }
+
+  .header-actions {
+    @apply flex items-center gap-1 shrink-0;
+  }
+  .header-btn {
+    @apply w-9 h-9 flex items-center justify-center rounded-lg
+           text-white/60 hover:text-white hover:bg-white/10
+           transition-colors duration-150 cursor-pointer;
+  }
+  .header-divider {
+    @apply w-px h-5 mx-1;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .header-avatar {
+    @apply flex items-center gap-2.5 pl-2 pr-2 py-1 rounded-lg
+           hover:bg-white/10 transition-colors cursor-pointer;
+  }
+  .header-avatar-circle {
+    @apply w-7 h-7 rounded-full flex items-center justify-center text-white text-2xs font-bold;
+    background: linear-gradient(135deg, #635BFF, #8B85FF);
+  }
+
+  /* ── Tab Navigation Bar ──────────────────────────────────────────────── */
+  .tab-bar {
+    @apply fixed left-0 right-0 z-40 flex items-end px-5 gap-0
+           bg-white dark:bg-ink-800
+           border-b border-surface-200 dark:border-ink-700;
+    top: var(--header-h);
+    height: var(--tabbar-h);
+  }
+
+  .tab-item {
+    @apply relative px-4 py-2.5 text-sm font-medium cursor-pointer
+           text-slate-500 dark:text-slate-400
+           hover:text-slate-800 dark:hover:text-slate-200
+           transition-colors duration-150 whitespace-nowrap select-none;
+  }
+  .tab-item.active {
+    @apply text-brand dark:text-brand-light font-semibold;
+  }
+  .tab-item.active::after {
+    content: '';
+    @apply absolute bottom-0 left-2 right-2 h-0.5 rounded-t-full bg-brand;
+  }
+
+  /* ── Main Content ─────────────────────────────────────────────────────── */
+  .main-content {
+    padding-top: var(--total-top);
+    @apply min-h-screen;
+  }
+  .page-wrapper {
+    @apply max-w-7xl mx-auto px-5 py-6 space-y-6 animate-fade-up;
+  }
+
+  /* ── Cards ─────────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white dark:bg-ink-800 rounded-xl p-5
+           border border-surface-200 dark:border-ink-700;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-md hover:border-surface-300 dark:hover:border-ink-600 cursor-pointer;
+  }
+
+  /* ── Stat Cards — colored left border ──────────────────────────────── */
+  .stat-card {
+    @apply card flex items-start gap-4 relative;
+    border-left: 3px solid transparent;
+  }
+  .stat-card.indigo  { border-left-color: #635BFF; }
+  .stat-card.emerald { border-left-color: #10B981; }
+  .stat-card.coral   { border-left-color: #F97066; }
+  .stat-card.amber   { border-left-color: #F59E0B; }
+  .stat-card.cyan    { border-left-color: #06B6D4; }
+  .stat-card.rose    { border-left-color: #FB7185; }
+
+  .stat-icon {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center text-lg flex-shrink-0;
+  }
+  .stat-icon.indigo  { background: rgba(99,91,255,0.08);  color: #635BFF; }
+  .stat-icon.emerald { background: rgba(16,185,129,0.08); color: #10B981; }
+  .stat-icon.coral   { background: rgba(249,112,102,0.08);color: #F97066; }
+  .stat-icon.amber   { background: rgba(245,158,11,0.08); color: #F59E0B; }
+  .stat-icon.cyan    { background: rgba(6,182,212,0.08);  color: #06B6D4; }
+  .stat-icon.rose    { background: rgba(251,113,133,0.08);color: #FB7185; }
+
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg text-sm font-medium
+           transition-all duration-150
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-sm hover:shadow-md active:scale-[0.98];
+    background: #635BFF;
+  }
+  .btn-primary:hover { background: #4840D9; }
+
+  .btn-secondary {
+    @apply btn text-slate-700 dark:text-slate-200
+           bg-white dark:bg-ink-800
+           border border-surface-200 dark:border-ink-700
+           hover:bg-surface-50 dark:hover:bg-ink-700
+           shadow-sm;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-500 dark:text-slate-400
+           hover:text-slate-700 dark:hover:text-slate-100
+           hover:bg-surface-100 dark:hover:bg-ink-700;
+  }
+
+  .btn-danger {
+    @apply btn text-white shadow-sm active:scale-[0.98];
+    background: #F97066;
+  }
+  .btn-danger:hover { background: #E7554B; }
+
+  .btn-icon {
+    @apply w-9 h-9 p-0 rounded-lg inline-flex items-center justify-center
+           text-slate-400 hover:text-slate-600 dark:hover:text-slate-200
+           hover:bg-surface-100 dark:hover:bg-ink-700
+           transition-colors cursor-pointer;
+  }
+
+  /* ── Forms ─────────────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full px-3.5 py-2.5 text-sm rounded-lg
+           bg-white dark:bg-ink-800
+           border border-surface-200 dark:border-ink-700
+           text-slate-800 dark:text-slate-100
+           placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand
+           transition-colors duration-150;
+  }
+  .form-input { @apply input; }
+
+  .label {
+    @apply block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wide;
+  }
+  .form-label { @apply label; }
+
+  .form-group {
+    @apply flex flex-col;
+  }
+  .form-error {
+    @apply text-xs mt-1;
+    color: #F97066;
+  }
+
+  /* ── Tables ───────────────────────────────────────────────────────────── */
+  .table-container {
+    @apply w-full overflow-x-auto rounded-xl
+           bg-white dark:bg-ink-800
+           border border-surface-200 dark:border-ink-700;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .table {
+    @apply w-full text-sm text-left;
+  }
+  .table thead {
+    @apply border-b border-surface-200 dark:border-ink-700;
+  }
+  .table th {
+    @apply px-4 py-3 text-2xs font-bold uppercase tracking-widest text-slate-400;
+    white-space: nowrap;
+  }
+  .dark .table th { color: #6b7280; }
+  .table td {
+    @apply px-4 py-3.5 text-slate-700 dark:text-slate-300 border-b border-surface-100;
+  }
+  .dark .table td { border-bottom-color: rgba(37,34,64,0.5); }
+  .table tbody tr:last-child td { @apply border-0; }
+  .table tbody tr:hover td {
+    @apply bg-surface-50;
+  }
+  .dark .table tbody tr:hover td {
+    background: rgba(37,34,64,0.3);
+  }
+
+  /* ── Badges ───────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-semibold uppercase tracking-wide;
+  }
+  .badge-green  { @apply badge text-emerald-700 bg-emerald-50; }
+  .badge-red    { @apply badge text-red-700 bg-red-50; }
+  .badge-yellow { @apply badge text-amber-700 bg-amber-50; }
+  .badge-blue   { @apply badge text-indigo-700 bg-indigo-50; }
+  .badge-gray   { @apply badge text-slate-600 bg-slate-100; }
+  .dark .badge-green  { @apply text-emerald-400 bg-emerald-950/40; }
+  .dark .badge-red    { @apply text-red-400 bg-red-950/40; }
+  .dark .badge-yellow { @apply text-amber-400 bg-amber-950/40; }
+  .dark .badge-blue   { @apply text-indigo-400 bg-indigo-950/40; }
+  .dark .badge-gray   { @apply text-slate-400 bg-slate-800; }
+
+  /* ── Modal ────────────────────────────────────────────────────────────── */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background: rgba(12,10,29,0.6);
+    backdrop-filter: blur(4px);
+  }
+  .modal-panel {
+    @apply relative bg-white dark:bg-ink-800 rounded-2xl shadow-2xl w-full
+           border border-surface-200 dark:border-ink-700
+           animate-scale-in overflow-hidden;
+    max-height: 90vh;
+  }
+  .modal-header {
+    @apply flex items-center justify-between px-6 py-4
+           border-b border-surface-100 dark:border-ink-700;
+  }
+  .modal-body {
+    @apply px-6 py-5 overflow-y-auto;
+  }
+
+  /* ── Page Header ──────────────────────────────────────────────────────── */
+  .page-title {
+    @apply text-xl font-bold text-slate-900 dark:text-white;
+  }
+  .page-subtitle {
+    @apply text-sm text-slate-500 dark:text-slate-400 mt-0.5;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-slate-700 dark:text-slate-200;
+  }
+
+  /* ── Skeleton ─────────────────────────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, #e7e5e4 25%, #f5f5f4 50%, #e7e5e4 75%);
+    background-size: 700px 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+  .dark .skeleton {
+    background: linear-gradient(90deg, #1a1736 25%, #252240 50%, #1a1736 75%);
+    background-size: 700px 100%;
+  }
+
+  /* ── Search ───────────────────────────────────────────────────────────── */
+  .search-input-wrap {
+    @apply relative flex items-center;
+  }
+  .search-input-wrap svg {
+    @apply absolute left-3 text-slate-400 w-4 h-4 pointer-events-none;
+  }
+  .search-input {
+    @apply input pl-9;
+  }
+
+  /* ── Empty State ──────────────────────────────────────────────────────── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-center;
+  }
+  .empty-state-icon {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-3
+           bg-surface-100 dark:bg-ink-700;
+  }
+
+  /* ── Profile dropdown ──────────────────────────────────────────────── */
+  .profile-dropdown {
+    @apply absolute right-0 top-full mt-2 w-56
+           bg-white dark:bg-ink-800
+           rounded-xl border border-surface-200 dark:border-ink-700
+           shadow-xl z-50 overflow-hidden animate-scale-in;
+  }
+}
+
+/* ── Utility ────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .text-balance { text-wrap: balance; }
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  from { background-position: -700px 0; }
+  to   { background-position: 700px 0; }
+}
